@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Innovations | Soluciones Tech para Turismo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qrPurple: '#6b1d5e',
+                        qrMagenta: '#d11f8a',
+                        qrCream: '#fdfaf6',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #6b1d5e 0%, #d11f8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-qr {
+            background: linear-gradient(135deg, #6b1d5e 0%, #d11f8a 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 40px rgba(107, 29, 94, 0.05);
+        }
+        #contactModal {
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        #contactModal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .detail-content {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-qrCream font-sans text-gray-800">
+
+    <nav class="sticky top-0 z-40 bg-qrCream/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+            <img src="assets/unnamed.jpg" alt="QR Innovations" class="h-16 md:h-20 w-auto transition-transform hover:scale-105">
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleLanguage()" id="langBtn" class="hidden md:flex items-center gap-2 border border-qrPurple/30 px-4 py-2 rounded-xl hover:bg-qrPurple/5 transition font-semibold text-qrPurple">
+                    <span id="langFlag">🇺🇸</span> <span id="langLabel">English</span>
+                </button>
+                <button onclick="openModal()" class="bg-gradient-qr text-white px-6 py-2 md:px-8 md:py-3 rounded-full font-bold shadow-lg hover:shadow-qrMagenta/30 transition-all text-sm md:text-base">
+                    <span data-key="nav-contact">Contactar</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <span data-key="hero-title-1">Innovación que</span> <br>
+            <span class="gradient-text" data-key="hero-title-2">impulsa tu destino.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-500 max-w-3xl mx-auto mb-12" data-key="hero-desc">
+            Elevamos el estándar tecnológico del sector turístico en Costa Rica con software a medida, inteligencia artificial y diseño de impacto mundial.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+            <a href="#servicios" class="bg-gradient-qr text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-xl hover:scale-105 transition-transform" data-key="btn-solutions">
+                Nuestras Soluciones
+            </a>
+            <button onclick="openModal()" class="border-2 border-qrPurple text-qrPurple px-10 py-5 rounded-2xl font-bold text-lg hover:bg-qrPurple hover:text-white transition-all" data-key="btn-project">
+                Hablemos de tu Proyecto
+            </button>
+        </div>
+    </section>
+
+    <section id="servicios" class="max-w-7xl mx-auto py-24 px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-2" data-key="services-title">Servicios de Vanguardia</h2>
+            <div class="h-1.5 w-24 bg-gradient-qr mx-auto rounded-full mb-4"></div>
+            <p class="text-gray-400 text-sm animate-pulse" data-key="tap-hint">(Toca una tarjeta para ver detalles)</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            
+            <div onclick="toggleCard(this)" class="group p-10 rounded-[2.5rem] bg-white border border-gray-100 card-shadow hover:border-qrMagenta/30 transition-all duration-500 cursor-pointer overflow-hidden relative">
+                <div class="w-16 h-16 bg-qrPurple/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gradient-qr transition-all duration-500 text-qrPurple group-hover:text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4" data-key="s1-title">Software a Medida</h3>
+                <p class="text-gray-500 leading-relaxed mb-4" data-key="s1-desc">Sistemas robustos en .NET y Java optimizados para la operación de hoteles y tours.</p>
+                
+                <div class="max-h-0 opacity-0 overflow-hidden detail-content">
+                    <ul class="space-y-3 text-sm text-gray-600 border-t border-gray-100 pt-6 mt-2">
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s1-d1">Gestión de inventarios y cuentas.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s1-d2">Arquitecturas escalables en la nube.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s1-d3">Integración con sistemas de pago.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div onclick="toggleCard(this)" class="group p-10 rounded-[2.5rem] bg-white border border-gray-100 card-shadow hover:border-qrMagenta/30 transition-all duration-500 cursor-pointer overflow-hidden">
+                <div class="w-16 h-16 bg-qrPurple/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gradient-qr transition-all duration-500 text-qrPurple group-hover:text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4" data-key="s2-title">Landing Pages</h3>
+                <p class="text-gray-500 leading-relaxed mb-4" data-key="s2-desc">Diseño web estético y funcional que convierte visitantes en huéspedes.</p>
+                
+                <div class="max-h-0 opacity-0 overflow-hidden detail-content">
+                    <ul class="space-y-3 text-sm text-gray-600 border-t border-gray-100 pt-6 mt-2">
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s2-d1">Optimización SEO internacional.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s2-d2">Diseño ultra-rápido y responsive.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s2-d3">Enfoque en fotografía de impacto.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div onclick="toggleCard(this)" class="group p-10 rounded-[2.5rem] bg-white border border-gray-100 card-shadow hover:border-qrMagenta/30 transition-all duration-500 cursor-pointer overflow-hidden">
+                <div class="w-16 h-16 bg-qrPurple/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gradient-qr transition-all duration-500 text-qrPurple group-hover:text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4" data-key="s3-title">Chatbots con IA</h3>
+                <p class="text-gray-500 leading-relaxed mb-4" data-key="s3-desc">Atención automatizada vía WhatsApp y Web para gestionar reservas 24/7.</p>
+                
+                <div class="max-h-0 opacity-0 overflow-hidden detail-content">
+                    <ul class="space-y-3 text-sm text-gray-600 border-t border-gray-100 pt-6 mt-2">
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s3-d1">Reservas sin intervención humana.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s3-d2">Soporte multi-idioma nativo.</span></li>
+                        <li class="flex items-center gap-2"><span class="text-qrMagenta">✔</span> <span data-key="s3-d3">Entrenado con tus propios datos.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="contactModal" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-qrPurple/20 backdrop-blur-sm">
+        <div class="bg-white rounded-[2.5rem] p-8 md:p-12 max-w-sm w-full shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-qrPurple transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold mb-2" data-key="modal-title">¿Cómo prefieres hablar?</h3>
+                <p class="text-gray-500 text-sm" data-key="modal-desc">Elige tu plataforma favorita</p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="https://wa.me/50685381625" target="_blank" class="flex items-center justify-between p-4 bg-green-50 hover:bg-green-100 rounded-2xl transition-all border border-green-100 group">
+                    <div class="flex items-center gap-3"><div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 0 5.414 0 12.05c0 2.123.55 4.197 1.594 6.02L0 24l6.135-1.61a11.787 11.787 0 005.915 1.6c6.637 0 12.05-5.413 12.05-12.05 0-3.212-1.25-6.231-3.522-8.502z"/></svg></div><span class="font-bold text-green-800">WhatsApp</span></div><svg class="w-5 h-5 text-green-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="https://instagram.com/qrinnovationss" target="_blank" class="flex items-center justify-between p-4 bg-purple-50 hover:bg-purple-100 rounded-2xl transition-all border border-purple-100 group">
+                    <div class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 rounded-full flex items-center justify-center text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 1.764.319 2.443 1.015.684.696.932 1.094.994 2.46.059 1.266.07 1.646.07 4.852 0 3.204-.011 3.584-.07 4.85-.062 1.366-.319 1.764-1.015 2.443-.696.684-1.094.932-2.46.994-1.266.059-1.646.07-4.852.07-3.204 0-3.584-.011-4.85-.07-1.366-.062-1.764-.319-2.443-1.015-.684-.696-.932-1.094-.994-2.46-.059-1.266-.07-1.646-.07-4.852 0-3.204.011-3.584.07-4.85.062-1.366.319-1.764 1.015-2.443.696-.684 1.094-.932 2.46-.994 1.266-.059 1.646-.07 4.852-.07M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.355 2.618 6.778 6.98 6.978 1.28.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.2-4.355-2.617-6.783-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4.162 4.162 0 110-8.324A4.162 4.162 0 0112 16zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div><span class="font-bold text-purple-800">Instagram</span></div><svg class="w-5 h-5 text-purple-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white py-12 border-t border-gray-100 text-center">
+        <p class="text-gray-400">© 2026 QR Innovations. Guanacaste, Costa Rica.</p>
+    </footer>
+
+    <script>
+        // Lógica de Tarjetas
+        function toggleCard(card) {
+            const content = card.querySelector('.detail-content');
+            const isExpanded = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+            
+            document.querySelectorAll('.detail-content').forEach(c => {
+                c.style.maxHeight = '0px';
+                c.style.opacity = '0';
+                c.style.marginTop = '0px';
+            });
+
+            if (!isExpanded) {
+                content.style.maxHeight = '300px';
+                content.style.opacity = '1';
+                content.style.marginTop = '1.5rem';
+            }
+        }
+
+        // Lógica de Modal
+        const modal = document.getElementById('contactModal');
+        function openModal() { modal.classList.add('active'); }
+        function closeModal() { modal.classList.remove('active'); }
+        window.onclick = function(event) { if (event.target == modal) closeModal(); }
+
+        // Lógica de Idioma
+        const translations = {
+            es: {
+                "nav-contact": "Contactar",
+                "hero-title-1": "Innovación que",
+                "hero-title-2": "impulsa tu destino.",
+                "hero-desc": "Elevamos el estándar tecnológico del sector turístico en Costa Rica con software a medida, inteligencia artificial y diseño de impacto mundial.",
+                "btn-solutions": "Nuestras Soluciones",
+                "btn-project": "Hablemos de tu Proyecto",
+                "services-title": "Servicios de Vanguardia",
+                "tap-hint": "(Toca una tarjeta para ver detalles)",
+                "s1-title": "Software a Medida",
+                "s1-desc": "Sistemas robustos en .NET y Java optimizados para la operación de hoteles y tours.",
+                "s1-d1": "Gestión de inventarios y cuentas.",
+                "s1-d2": "Arquitecturas escalables en la nube.",
+                "s1-d3": "Integración con sistemas de pago.",
+                "s2-title": "Landing Pages",
+                "s2-desc": "Diseño web estético y funcional que convierte visitantes en huéspedes.",
+                "s2-d1": "Optimización SEO internacional.",
+                "s2-d2": "Diseño ultra-rápido y responsive.",
+                "s2-d3": "Enfoque en fotografía de impacto.",
+                "s3-title": "Chatbots con IA",
+                "s3-desc": "Atención automatizada vía WhatsApp y Web para gestionar reservas 24/7.",
+                "s3-d1": "Reservas sin intervención humana.",
+                "s3-d2": "Soporte multi-idioma nativo.",
+                "s3-d3": "Entrenado con tus propios datos.",
+                "modal-title": "¿Cómo prefieres hablar?",
+                "modal-desc": "Elige tu plataforma favorita",
+                "lang-label": "English", "lang-flag": "🇺🇸"
+            },
+            en: {
+                "nav-contact": "Contact Us",
+                "hero-title-1": "Innovation that",
+                "hero-title-2": "drives your destination.",
+                "hero-desc": "We elevate the technological standard of the tourism sector in Costa Rica with custom software, AI, and world-class design.",
+                "btn-solutions": "Our Solutions",
+                "btn-project": "Let's Talk Business",
+                "services-title": "Cutting-Edge Services",
+                "tap-hint": "(Tap a card to see details)",
+                "s1-title": "Custom Software",
+                "s1-desc": "Robust systems in .NET and Java optimized for hotels and tour operations.",
+                "s1-d1": "Inventory and account management.",
+                "s1-d2": "Scalable cloud architectures.",
+                "s1-d3": "Payment system integration.",
+                "s2-title": "Landing Pages",
+                "s2-desc": "Aesthetic and functional web design that turns visitors into guests.",
+                "s2-d1": "International SEO optimization.",
+                "s2-d2": "Ultra-fast responsive design.",
+                "s2-d3": "High-impact photography focus.",
+                "s3-title": "AI Chatbots",
+                "s3-desc": "Automated 24/7 customer service via WhatsApp and Web to manage bookings.",
+                "s3-d1": "Bookings without human touch.",
+                "s3-d2": "Native multi-language support.",
+                "s3-d3": "Trained with your own data.",
+                "modal-title": "How do you want to talk?",
+                "modal-desc": "Choose your favorite platform",
+                "lang-label": "Español", "lang-flag": "🇨🇷"
+            }
+        };
+
+        let currentLang = 'es';
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                el.innerText = translations[currentLang][key];
+            });
+            document.getElementById('langLabel').innerText = translations[currentLang]['lang-label'];
+            document.getElementById('langFlag').innerText = translations[currentLang]['lang-flag'];
+        }
+    </script>
+</body>
+</html>
